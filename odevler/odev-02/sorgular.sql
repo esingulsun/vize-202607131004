@@ -46,4 +46,4 @@ FROM robots r
 LEFT JOIN missions m ON r.id = m.robot_id
 GROUP BY r.name
 ORDER BY r.name;
--- Yorum: Görevi olmayan 4 robotta count(*) 1, count(m.id) 0 döndü; count(*) LEFT JOIN'in NULL'lu satırını da sayar, count(m.id) saymaz. Kartal-01, Kartal-03 ve Atlas-01 3'er, Mars-02 ve Mars-01 2'şer görev almış.
+-- Yorum: count(*) ile count(m.id) yalnızca görevi olmayan Kartal-02, Kartal-04, Atlas-03 ve Mars-03'te farklı (1 ve 0), çünkü count(*) LEFT JOIN'in NULL'lu satırını sayarken count(m.id) saymaz.
