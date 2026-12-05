@@ -35,7 +35,7 @@ SELECT SUM(battery_level) AS dogru_toplam
 FROM robots
 WHERE id IN (SELECT DISTINCT robot_id FROM missions);
 
--- Yorum (iki sonuç ve fark): 4a'da her görev için robot satırı tekrar ettiğinden (fan-out) batarya değeri birden fazla sayıldı ve toplam şişti; 4b'de her robot yalnızca bir kez sayıldığı için gerçek toplam doğru çıktı.
+-- yorum (iki sonuç ve fark): 4a 700, 4b 262 verdi; 4a'da robot satırı görev sayısı kadar tekrarlandığı için (fan-out) bataryalar birden fazla toplandı ve sonuç yaklaşık 2,7 kat şişti, 4b'de her robot bir kez sayıldığı için doğru toplam 262'dir.
 
 
 -- Soru 5: Robot başına görev sayısı; count(*) ve count(m.id) yan yana
@@ -46,4 +46,4 @@ FROM robots r
 LEFT JOIN missions m ON r.id = m.robot_id
 GROUP BY r.name
 ORDER BY r.name;
--- Yorum: Hiç görevi olmayan robotlarda count(*) 1 dönerken count(m.id) 0 döner çünkü count(*) NULL dahil tüm satırları sayar, count(m.id) ise yalnızca NULL olmayan değerleri sayar.
+-- Yorum: Görevi olmayan 4 robotta count(*) 1, count(m.id) 0 döndü; count(*) LEFT JOIN'in NULL'lu satırını da sayar, count(m.id) saymaz. Kartal-01, Kartal-03 ve Atlas-01 3'er, Mars-02 ve Mars-01 2'şer görev almış.
